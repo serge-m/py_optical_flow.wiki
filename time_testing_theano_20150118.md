@@ -33,15 +33,15 @@ TrainFunctionSimple.get_energy. Version 2:
 Version 3:
 alpha casted to numpy.float32
 
-Default: 41.5789999962 sec
-TrainFunctionSimple.get_energy. Version 1: 44.7279999256
-TrainFunctionSimple.get_energy. Version 2: 41.2400000095
-Version 3: 39.4579999447, 41.8450000286
+* Default: 41.5789999962 sec
+* TrainFunctionSimple.get_energy. Version 1: 44.7279999256
+* TrainFunctionSimple.get_energy. Version 2: 41.2400000095
+* Version 3: 39.4579999447, 41.8450000286
 
 # Using TrainFunctionTV
-default: 95.0640001297
-default with gpu enabled: 138.63499999
-With T.pow instead of '**2': 99.6100001335
+* default: 95.0640001297
+* default with gpu enabled: 138.63499999, 144.371999979
+* With T.pow instead of '**2': 99.6100001335
 
 
 
