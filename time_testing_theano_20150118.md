@@ -5,6 +5,8 @@ Machine: CPU i5 one core. Theano mode - cpu/
 # Using TrainFunctionSimple
 Default version:
 ```python
+pyrfactor = .7
+pyrlevels = 4
 of = MultiscaleOF(I0, I1, pyrlevels=pyrlevels, pyrfactor=pyrfactor, num_warps = 10,
                   train_function_args=dict(rate=0.1, num_steps = 50, alpha = 0.1,),
                   class_train_function=TrainFunctionSimple)
