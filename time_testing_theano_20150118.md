@@ -2,6 +2,7 @@ Revision: 0cffaa11749eb33fa33afc0d762ef3781b521026 (18.01.2015 18:15:05)
 Image: j
 Machine: CPU i5 one core. Theano mode - cpu/
 
+# Using TrainFunctionSimple
 Default version:
 ```python
 of = MultiscaleOF(I0, I1, pyrlevels=pyrlevels, pyrfactor=pyrfactor, num_warps = 10,
@@ -26,9 +27,16 @@ TrainFunctionSimple.get_energy. Version 2:
         Ereg1 = T.sum(T.pow(self.tu, 2) + T.pow(self.tv, 2))
         return Edata+self.alpha*(Ereg1)   
 ```
+
+Version 3:
+alpha casted to numpy.float32
+
 Default: 41.5789999962 sec
 TrainFunctionSimple.get_energy. Version 1: 44.7279999256
 TrainFunctionSimple.get_energy. Version 2: 41.2400000095
+Version 3: 39.4579999447, 41.8450000286
+
+# Using TrainFunctionTV
 
 
 
