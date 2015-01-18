@@ -39,6 +39,9 @@ TrainFunctionSimple.get_energy. Version 2: 41.2400000095
 Version 3: 39.4579999447, 41.8450000286
 
 # Using TrainFunctionTV
+default: 95.0640001297
+default with gpu enabled: 138.63499999
+With T.pow instead of '**2': 99.6100001335
 
 
 
