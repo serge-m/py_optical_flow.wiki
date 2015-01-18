@@ -3,10 +3,32 @@ Image: j
 Machine: CPU i5 one core. Theano mode - cpu/
 
 Default version:
-`of = MultiscaleOF(I0, I1, pyrlevels=pyrlevels, pyrfactor=pyrfactor, num_warps = 10,
+```python
+of = MultiscaleOF(I0, I1, pyrlevels=pyrlevels, pyrfactor=pyrfactor, num_warps = 10,
                   train_function_args=dict(rate=0.1, num_steps = 50, alpha = 0.1,),
-                  class_train_function=TrainFunctionSimple)`
+                  class_train_function=TrainFunctionSimple)
+```
+
+TrainFunctionSimple.get_energy. Version 1:
+```python 
+    def get_energy(self,):
+        Edata = T.sum(T.pow(self.tIx * self.tu + self.tIy * self.tv + self.tIt, 2))
+        
+        Ereg1 = T.sum(self.tu*self.tu + self.tv*self.tv)
+        return Edata+self.alpha*(Ereg1)   
+```
+
+TrainFunctionSimple.get_energy. Version 2:
+```python 
+    def get_energy(self,):
+        Edata = T.sum(T.pow(self.tIx * self.tu + self.tIy * self.tv + self.tIt, 2))
+        
+        Ereg1 = T.sum(T.pow(self.tu, 2) + T.pow(self.tv, 2))
+        return Edata+self.alpha*(Ereg1)   
+```
 Default: 41.5789999962 sec
+TrainFunctionSimple.get_energy. Version 1: 44.7279999256
+TrainFunctionSimple.get_energy. Version 2: 41.2400000095
 
 
 
